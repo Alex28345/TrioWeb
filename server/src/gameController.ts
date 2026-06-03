@@ -70,8 +70,8 @@ export function handleReveal(
     }
 
     if (!result.match) {
-      // Laisse 1.5s pour voir la carte révélée avant de masquer.
-      setTimeout(() => broadcastState(io, room), 1500);
+      // Laisse 2s pour voir la carte ratée avant de tout recacher.
+      setTimeout(() => broadcastState(io, room), 2000);
     } else {
       broadcastState(io, room);
     }

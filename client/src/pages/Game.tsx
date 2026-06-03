@@ -5,8 +5,13 @@ import { useStore } from '../store/store.ts';
 import { Card } from '../components/Card.tsx';
 
 export function Game() {
-  const { game, room, pushToast, reset } = useStore();
+  const { game, room, mismatch, pushToast, reset } = useStore();
   if (!game) return null;
+
+  // Pendant un tour raté, on affiche les cartes mismatch (2e carte comprise) ;
+  // sinon les cartes officiellement révélées de l'état courant.
+  const trayCards =
+    mismatch ?? game.revealed.map((r) => ({ id: r.card.id, value: r.card.value, faceUp: true }));
 
   const myTurn = game.currentTurnPlayerId === game.you;
   const special = game.config.specialTrioEnabled ? game.config.specialTrioValue : undefined;
@@ -62,17 +67,19 @@ export function Game() {
       <div className="center-area">
         <div className="row spread">
           <span className="tag">Centre — {game.center.length} cartes</span>
-          {game.revealed.length > 0 && (
-            <span className="tag">Révélées : {game.revealed.length}/{game.config.copiesPerValue}</span>
+          {trayCards.length > 0 && (
+            <span className={`tag${mismatch ? ' miss' : ''}`}>
+              {mismatch ? 'Raté !' : `Révélées : ${trayCards.length}/${game.config.copiesPerValue}`}
+            </span>
           )}
         </div>
-        <div className="reveal-tray">
+        <div className={`reveal-tray${mismatch ? ' miss' : ''}`}>
           <AnimatePresence>
-            {game.revealed.map((r) => (
-              <Card key={`rev-${r.card.id}`} card={{ id: r.card.id, value: r.card.value, faceUp: true }} specialValue={special} />
+            {trayCards.map((c) => (
+              <Card key={`rev-${c.id}`} card={c} specialValue={special} />
             ))}
           </AnimatePresence>
-          {game.revealed.length === 0 && (
+          {trayCards.length === 0 && (
             <span style={{ color: 'var(--muted)' }}>Aucune carte révélée ce tour</span>
           )}
         </div>

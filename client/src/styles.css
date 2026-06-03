@@ -123,8 +123,8 @@ select:focus {
 
 /* ---------- Carte de jeu ---------- */
 .game-card {
-  width: 64px;
-  height: 92px;
+  width: 72px;
+  height: 102px;
   border-radius: 10px;
   perspective: 600px;
   position: relative;
@@ -149,7 +149,8 @@ select:focus {
   display: grid;
   place-items: center;
   font-weight: 800;
-  font-size: 28px;
+  font-size: 56px;
+  line-height: 1;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 .game-card-back {
@@ -240,9 +241,19 @@ select:focus {
 .reveal-tray {
   display: flex;
   gap: 8px;
-  min-height: 100px;
+  min-height: 110px;
   align-items: center;
   justify-content: center;
+  border-radius: var(--radius);
+  transition: background 0.2s;
+}
+.reveal-tray.miss {
+  background: rgba(255, 86, 86, 0.12);
+  box-shadow: inset 0 0 0 2px rgba(255, 86, 86, 0.4);
+}
+.tag.miss {
+  background: #ff5656;
+  color: #fff;
 }
 
 .settings-grid {

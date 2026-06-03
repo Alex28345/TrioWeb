@@ -11,6 +11,9 @@ interface CardProps {
 /** Carte avec animation de retournement (flip 3D). */
 export function Card({ card, specialValue, onClick, clickable }: CardProps) {
   const isSpecial = card.value != null && card.value === specialValue;
+  // La carte montre sa face (chiffre lisible) dès que sa valeur est visible
+  // pour le joueur : ses propres cartes en main, ou n'importe quelle carte révélée.
+  const showFront = card.value != null;
   return (
     <motion.div
       layout
@@ -19,7 +22,7 @@ export function Card({ card, specialValue, onClick, clickable }: CardProps) {
       exit={{ opacity: 0, scale: 0.85 }}
       className={[
         'game-card',
-        card.faceUp ? 'flipped' : '',
+        showFront ? 'flipped' : '',
         clickable ? 'clickable' : '',
         isSpecial ? 'special' : '',
       ]
