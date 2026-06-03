@@ -1,0 +1,13 @@
+{
+  "minPlayers": 3,
+  "maxPlayers": 6,
+  "maxCardValue": 12,
+  "copiesPerValue": 3,
+  "cardsPerHand": 7,
+  "cardsInCenter": "auto",
+  "triosToWin": 3,
+  "specialTrioEnabled": true,
+  "specialTrioValue": 7,
+  "teamMode": false,
+  "turnTimerSeconds": 0
+}
